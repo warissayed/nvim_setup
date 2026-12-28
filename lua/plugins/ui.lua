@@ -24,15 +24,42 @@ require("utils.tabline").setup()
 vim.o.showtabline = 1
 vim.o.tabline = "%!v:lua.require('utils.tabline').render()"
 
--- Snacks: picker, notifier, indent guides, statuscolumn, words, lazygit
+-- Snacks: explorer sidebar tree, dashboard, picker, notifier, indent guides, statuscolumn, words, lazygit
 require("snacks").setup({
 	indent = { enabled = true },
 	scroll = { enabled = false },
+	explorer = {
+		enabled = true,
+		replace_netrw = true,
+	},
+	dashboard = {
+		enabled = true,
+		preset = {
+			keys = {
+				{ icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.picker.files()" },
+				{ icon = "󰙅 ", key = "e", desc = "File Tree", action = ":lua Snacks.explorer()" },
+				{ icon = " ", key = "g", desc = "Live Grep", action = ":lua Snacks.picker.grep()" },
+				{ icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.picker.recent()" },
+				{ icon = " ", key = "l", desc = "Lazygit", action = ":lua require('utils.lazygit').open()" },
+				{ icon = " ", key = "c", desc = "Config", action = ":lua Snacks.picker.files({ cwd = vim.fn.stdpath('config') })" },
+				{ icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy" },
+				{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
+			},
+		},
+	},
 	picker = {
 		enabled = true,
 		sources = {
 			files = { hidden = true },
 			grep = { hidden = true },
+			explorer = {
+				hidden = true,
+				ignored = true,
+				auto_close = false,
+				layout = {
+					layout = { position = "left", width = 34 },
+				},
+			},
 		},
 		layouts = {
 			default = { layout = { width = 0.9, height = 0.9 } },

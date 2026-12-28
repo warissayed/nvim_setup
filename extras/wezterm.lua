@@ -1,4 +1,4 @@
--- Cross-platform WezTerm config matching Solarized Osaka (Windows, macOS, Linux)
+-- Cross-platform WezTerm config matching craftzdog's "Solarized Dark - Vivid" theme
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
@@ -21,32 +21,32 @@ config.font_size = is_macos and 14.0 or 12.5
 config.line_height = 1.15
 config.harfbuzz_features = { "calt=1", "clig=1", "liga=1" }
 
--- Official Solarized Osaka Dark palette (from craftzdog/solarized-osaka.nvim)
+-- Exact craftzdog "Solarized Dark - Vivid" palette (from craftzdog/dotfiles ghostty theme)
 config.colors = {
-	foreground = "#839395",
-	background = "#001419",
-	cursor_bg = "#839395",
-	cursor_border = "#839395",
-	cursor_fg = "#001419",
-	selection_bg = "#1a6397",
-	selection_fg = "#839395",
+	foreground = "#91a8aa",
+	background = "#031219",
+	cursor_bg = "#91a8aa",
+	cursor_border = "#91a8aa",
+	cursor_fg = "#002831",
+	selection_bg = "#002831",
+	selection_fg = "#9fb2b2",
 
-	ansi = { "#001419", "#db302d", "#849900", "#b28500", "#268bd3", "#d23681", "#29a298", "#9eabac" },
-	brights = { "#001419", "#db302d", "#849900", "#b28500", "#268bd3", "#d23681", "#29a298", "#839395" },
+	ansi = { "#002831", "#f86265", "#94b109", "#d49a0a", "#529ef9", "#f8579a", "#32b9aa", "#f0ebdc" },
+	brights = { "#6e8b95", "#fb5c41", "#6e8b95", "#7895a0", "#91a8aa", "#8987d3", "#9fb2b2", "#fdf7e7" },
 
 	tab_bar = {
-		background = "#001419",
-		inactive_tab_edge = "#002c38",
-		active_tab = { bg_color = "#001419", fg_color = "#268bd3" },
-		inactive_tab = { bg_color = "#002c38", fg_color = "#586e75" },
-		inactive_tab_hover = { bg_color = "#002c38", fg_color = "#268bd3" },
-		new_tab = { bg_color = "#001419", fg_color = "#268bd3" },
-		new_tab_hover = { bg_color = "#002c38", fg_color = "#268bd3" },
+		background = "#031219",
+		inactive_tab_edge = "#002831",
+		active_tab = { bg_color = "#031219", fg_color = "#529ef9" },
+		inactive_tab = { bg_color = "#002831", fg_color = "#6e8b95" },
+		inactive_tab_hover = { bg_color = "#002831", fg_color = "#529ef9" },
+		new_tab = { bg_color = "#031219", fg_color = "#529ef9" },
+		new_tab_hover = { bg_color = "#002831", fg_color = "#529ef9" },
 	},
 }
 
--- Clean translucent look per OS
-config.window_background_opacity = 0.90
+-- Clean translucent look matching craftzdog's Ghostty (opacity 0.8 + blur)
+config.window_background_opacity = 0.85
 if is_windows then
 	config.win32_system_backdrop = "Acrylic"
 elseif is_macos then

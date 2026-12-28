@@ -13,8 +13,23 @@ local function map(entries)
 	end
 end
 
--- Oil file explorer (floating, with live preview)
+-- File Tree (VS Code-style sidebar via snacks.explorer) + Oil floating editor
+local Snacks = require("snacks")
 map({
+	{
+		"<leader>e",
+		function()
+			Snacks.explorer()
+		end,
+		desc = "Toggle File Tree Sidebar",
+	},
+	{
+		"<C-b>",
+		function()
+			Snacks.explorer()
+		end,
+		desc = "Toggle File Tree Sidebar (VS Code key)",
+	},
 	{
 		"sf",
 		function()
@@ -25,7 +40,6 @@ map({
 })
 
 -- LSP (Snacks-powered pickers)
-local Snacks = require("snacks")
 map({
 	{
 		"gd",

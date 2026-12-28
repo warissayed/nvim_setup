@@ -66,6 +66,10 @@ git clone https://github.com/warissayed/nvim_setup.git "$env:LOCALAPPDATA\nvim"
 # (Optional) Matching WezTerm config
 Copy-Item "$env:LOCALAPPDATA\nvim\extras\wezterm.lua" "$env:USERPROFILE\.wezterm.lua"
 
+# (Optional) Matching Windows Terminal theme:
+# Import extras\windows-terminal-solarized-osaka.json into Windows Terminal settings.json "schemes"
+# and set profiles.defaults.colorScheme = "Solarized Osaka Vivid", useAcrylic = true, opacity = 85
+
 # (Optional) Matching Solarized Osaka git-delta config
 Get-Content "$env:LOCALAPPDATA\nvim\extras\delta.gitconfig" | Add-Content "$env:USERPROFILE\.gitconfig"
 ```
@@ -145,6 +149,7 @@ Leader key is `Space`. Pause briefly after pressing `<leader>`, `;`, or `s` to s
 | `;e` | Search diagnostics |
 | `;t` | Search `TODO` / `FIXME` / `NOTE` comments |
 | `;n` | Notifications history |
+| `<leader>e` / `Ctrl+b` | Toggle **sidebar file tree** (`snacks.explorer`, VS Code style) |
 | `sf` | Open floating `oil.nvim` file explorer (`h` parent, `Enter` open, `q` close) |
 | `<leader>j` | Open `package.json` in a floating window |
 
@@ -217,8 +222,9 @@ Leader key is `Space`. Pause briefly after pressing `<leader>`, `;`, or `s` to s
 ├── init.lua                 # Bootstrap entry point
 ├── lazy-lock.json           # Pinned plugin versions
 ├── extras/
-│   ├── wezterm.lua          # Cross-platform Solarized Osaka WezTerm config
-│   └── delta.gitconfig      # Solarized Osaka git-delta config
+│   ├── wezterm.lua                          # Cross-platform Solarized Osaka Vivid WezTerm config
+│   ├── delta.gitconfig                      # Solarized Osaka git-delta config
+│   └── windows-terminal-solarized-osaka.json # Windows Terminal color scheme
 ├── after/lsp/
 │   ├── clangd.lua           # C/C++ overrides
 │   ├── cssls.lua            # CSS/SCSS/LESS overrides
