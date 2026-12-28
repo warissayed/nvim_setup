@@ -40,6 +40,7 @@ require("snacks").setup({
 				{ icon = "󰙅 ", key = "e", desc = "File Tree", action = ":lua Snacks.explorer()" },
 				{ icon = " ", key = "g", desc = "Live Grep", action = ":lua Snacks.picker.grep()" },
 				{ icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.picker.recent()" },
+				{ icon = "󰚩 ", key = "a", desc = "Antigravity CLI (agy)", action = ":lua require('utils.antigravity').toggle_float()" },
 				{ icon = " ", key = "l", desc = "Lazygit", action = ":lua require('utils.lazygit').open()" },
 				{ icon = " ", key = "c", desc = "Config", action = ":lua Snacks.picker.files({ cwd = vim.fn.stdpath('config') })" },
 				{ icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy" },
@@ -106,6 +107,7 @@ require("which-key").setup({
 	preset = "helix",
 	delay = 350,
 	spec = {
+		{ "<leader>a", group = "ai / antigravity (agy)" },
 		{ "<leader>c", group = "code / lsp" },
 		{ "<leader>d", group = "diff / codediff" },
 		{ "<leader>g", group = "git" },

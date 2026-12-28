@@ -39,6 +39,7 @@ vim.opt.laststatus = 3
 -- File handling & persistent undo
 vim.opt.writebackup = false
 vim.opt.swapfile = false
+vim.opt.autoread = true -- Auto-reload files edited by Antigravity CLI (agy) / external agents
 vim.opt.undofile = true
 local undodir = vim.fn.stdpath("state") .. "/undo"
 vim.fn.mkdir(undodir, "p")

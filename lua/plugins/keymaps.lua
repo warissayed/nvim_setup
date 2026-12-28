@@ -243,3 +243,45 @@ map({
 	{ "<leader>dh", "<cmd>CodeDiff history %<cr>", desc = "File History (Current)" },
 	{ "<leader>dH", "<cmd>CodeDiff history<cr>", desc = "File History (Repo)" },
 })
+
+-- Antigravity CLI (agy) agentic coding integration
+map({
+	{
+		"<leader>aa",
+		function()
+			require("utils.antigravity").toggle_split()
+		end,
+		desc = "Toggle Antigravity CLI (right split)",
+	},
+	{
+		"<leader>af",
+		function()
+			require("utils.antigravity").toggle_float()
+		end,
+		desc = "Toggle Antigravity CLI (float)",
+	},
+	{
+		"<leader>ap",
+		function()
+			require("utils.antigravity").send_file_ref()
+		end,
+		desc = "Send file:line ref to agy",
+	},
+	{
+		"<leader>as",
+		":<C-u>lua require('utils.antigravity').send_selection()<CR>",
+		desc = "Send selection codeblock to agy",
+		mode = "v",
+	},
+	{
+		"<leader>aq",
+		":<C-u>lua require('utils.antigravity').ask_selection()<CR>",
+		desc = "Ask agy about selection",
+		mode = "v",
+	},
+	{
+		"<leader>ar",
+		"<cmd>checktime<CR>",
+		desc = "Reload files edited on disk",
+	},
+})

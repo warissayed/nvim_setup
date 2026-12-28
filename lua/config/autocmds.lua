@@ -58,6 +58,24 @@ vim.filetype.add({
 	},
 })
 
+-- Auto-reload buffers when external agents (like Antigravity CLI / agy) edit files on disk
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI", "TermClose" }, {
+	group = augroup,
+	callback = function()
+		if vim.fn.mode() ~= "c" and vim.bo.buftype ~= "nofile" then
+			vim.cmd("checktime")
+		end
+	end,
+})
+
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+	group = augroup,
+	callback = function(ev)
+		local name = vim.fn.fnamemodify(ev.file, ":t")
+		vim.notify("Reloaded " .. name .. " (changed on disk)", vim.log.levels.INFO)
+	end,
+})
+
 -- Refresh custom tabline highlights if colorscheme changes
 vim.api.nvim_create_autocmd("ColorScheme", {
 	group = augroup,

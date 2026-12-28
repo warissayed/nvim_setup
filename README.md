@@ -39,6 +39,7 @@ A clean, modular, cross-platform (**Windows**, **macOS**, **Linux**) Neovim conf
 - **CLI tools:** `ripgrep` (`rg`), `fd`, `lazygit`, `git-delta`, `gh` (optional)
 - **A Nerd Font** (this setup uses **JetBrainsMono Nerd Font**)
 - **Optional:** [WezTerm](https://wezfurlong.org/wezterm/) for matching Solarized Osaka transparency, font ligatures, and pane splits
+- **Optional:** [Antigravity CLI (`agy`)](https://antigravity.google/docs/getting-started) for integrated terminal agentic coding (`<leader>aa` / `<leader>af`)
 
 ---
 
@@ -72,6 +73,9 @@ Copy-Item "$env:LOCALAPPDATA\nvim\extras\wezterm.lua" "$env:USERPROFILE\.wezterm
 
 # (Optional) Matching Solarized Osaka git-delta config
 Get-Content "$env:LOCALAPPDATA\nvim\extras\delta.gitconfig" | Add-Content "$env:USERPROFILE\.gitconfig"
+
+# (Optional) Install Antigravity CLI (agy)
+irm https://antigravity.google/cli/install.ps1 | iex
 ```
 
 ### 2. macOS (Homebrew)
@@ -90,6 +94,9 @@ cp ~/.config/nvim/extras/wezterm.lua ~/.wezterm.lua
 
 # (Optional) Matching Solarized Osaka git-delta config
 cat ~/.config/nvim/extras/delta.gitconfig >> ~/.gitconfig
+
+# (Optional) Install Antigravity CLI (agy)
+curl -fsSL https://antigravity.google/cli/install.sh | bash
 ```
 
 ### 3. Linux
@@ -116,6 +123,9 @@ cp ~/.config/nvim/extras/wezterm.lua ~/.wezterm.lua
 
 # (Optional) Matching Solarized Osaka git-delta config
 cat ~/.config/nvim/extras/delta.gitconfig >> ~/.gitconfig
+
+# (Optional) Install Antigravity CLI (agy)
+curl -fsSL https://antigravity.google/cli/install.sh | bash
 ```
 
 ---
@@ -195,9 +205,15 @@ Leader key is `Space`. Pause briefly after pressing `<leader>`, `;`, or `s` to s
 | `<leader>gp` / `<leader>gh` / `<leader>gs` | Preview hunk / stage hunk / stage buffer |
 | `<leader>gb` / `<leader>gB` | Blame line / blame buffer |
 
-### Agentic Coding & Copilot
+### Agentic Coding (Antigravity CLI `agy`) & Copilot
 | Key | Action |
 | :--- | :--- |
+| `<leader>aa` | Toggle **Antigravity CLI (`agy`)** in a right-side split |
+| `<leader>af` | Toggle **Antigravity CLI (`agy`)** in a floating window |
+| `<leader>ap` | Send current `file:line` reference into `agy` |
+| `<leader>as` *(visual)* | Send selected codeblock into `agy` |
+| `<leader>aq` *(visual)* | Prompt for a question and send it + selected codeblock to `agy` |
+| `<leader>ar` | Reload buffers changed on disk *(also runs automatically via `autoread`)* |
 | `<leader>yf` | Copy relative path + line number (e.g. `src/app.ts#L42`) |
 | `<leader>yp` | Copy absolute path + line number |
 | `<leader>cc` *(visual)* | Copy selection as fenced Markdown codeblock with filename & line |
@@ -245,6 +261,7 @@ Leader key is `Space`. Pause briefly after pressing `<leader>`, `;`, or `s` to s
     │   ├── util.lua         # oil.nvim & copilot.lua
     │   └── keymaps.lua      # Plugin keymaps
     └── utils/
+        ├── antigravity.lua  # Antigravity CLI (agy) split/float & code senders
         ├── editor.lua       # Yank ref, copy codeblock, package.json float
         ├── icons.lua        # Nerd Font icons
         ├── lazygit.lua      # Lazygit launcher
