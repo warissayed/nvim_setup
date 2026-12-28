@@ -1,0 +1,27 @@
+[core]
+  pager = delta
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true
+  side-by-side = true
+  line-numbers = true
+  minus-style                   = syntax "#380605"
+  minus-non-emph-style          = syntax "#380605"
+  minus-emph-style              = syntax "#570f0e"
+  minus-empty-line-marker-style = syntax "#380605"
+  line-numbers-minus-style      = "#db302d"
+  plus-style                    = syntax "#103a3c"
+  plus-non-emph-style           = syntax "#103a3c"
+  plus-emph-style               = syntax "#2c3300"
+  plus-empty-line-marker-style  = syntax "#103a3c"
+  line-numbers-plus-style       = "#849900"
+  line-numbers-zero-style       = "#576d74"
+
+[merge]
+  conflictstyle = zdiff3
+
+[diff]
+  colorMoved = default

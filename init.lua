@@ -1,17 +1,11 @@
--- Basic options
+if vim.loader then
+	vim.loader.enable()
+end
+
+_G.UserIcons = require("utils.icons")
+
 require("config.options")
-
--- Keymaps
 require("config.keymaps")
-
--- Lazy.nvim plugin manager bootstrap
-require("config.lazy")
-require("lualine").setup()
-require("gitsigns").setup()
-require("Comment").setup()
--- Theme
-require("config.theme")
--- LSP setup
-require("config.lsp")
-require("config.tree")
-require("config.bufferline")
+require("config.autocmds")
+require("config.commands")
+require("plugins")
